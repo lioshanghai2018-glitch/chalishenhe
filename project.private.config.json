@@ -1,7 +1,19 @@
 {
     "libVersion": "3.16.0",
     "projectname": "lijinbu",
-    "condition": {},
+    "condition": {
+        "miniprogram": {
+            "list": [
+                {
+                    "name": "pages/book/overview/index",
+                    "pathName": "pages/banquet/account/create.wxml",
+                    "query": "",
+                    "scene": null,
+                    "launchMode": "default"
+                }
+            ]
+        }
+    },
     "setting": {
         "urlCheck": false,
         "coverView": true,

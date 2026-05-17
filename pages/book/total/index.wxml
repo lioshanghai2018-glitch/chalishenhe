@@ -1,0 +1,95 @@
+<view class="page">
+  <!-- 顶部总和 -->
+  <view class="total-card card">
+    <text class="total-label">收礼总金额</text>
+    <text class="total-amount">{{totalReceive}}</text>
+    <text class="total-count">{{totalCount}}笔</text>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <view class="search-icon"></view>
+      <input class="search-input" placeholder="搜索姓名..." value="{{searchValue}}" bindinput="onSearchInput" />
+    </view>
+  </view>
+
+  <!-- 人员列表 -->
+  <view class="person-list" wx:if="{{!showSearchResult}}">
+    <view wx:for="{{personList}}" wx:key="name" class="person-card card {{item.theme}}">
+      <view class="person-header" bindtap="togglePerson" data-name="{{item.name}}">
+        <view class="person-left">
+          <text class="person-name">{{item.name}}</text>
+          <text class="person-count">{{item.count}}笔 · {{item.books.length}}本簿</text>
+        </view>
+        <view class="person-right">
+          <text class="person-amount">{{item.total}}</text>
+          <view class="card-arrow {{item.expanded ? 'arrow-up' : 'arrow-down'}}"></view>
+        </view>
+      </view>
+
+      <!-- 展开详情 -->
+      <view class="person-detail" wx:if="{{item.expanded}}">
+        <view wx:for="{{item.bookDetails}}" wx:for-item="detail" wx:key="bookId" class="detail-item">
+          <view class="detail-row">
+            <view class="detail-left">
+              <text class="detail-name">{{detail.bookName}}</text>
+              <text class="detail-meta">{{detail.date}} · {{detail.location}}</text>
+            </view>
+            <view class="detail-right">
+              <text class="detail-amount">{{detail.records[0].amount}}</text>
+              <text class="detail-remark">{{detail.records[0].note || ''}}</text>
+            </view>
+          </view>
+          <view class="detail-records" wx:if="{{detail.records.length > 1}}">
+            <view wx:for="{{detail.records}}" wx:for-item="rec" wx:key="_id" wx:if="{{index > 0}}" class="record-row">
+              <text class="record-amount">{{rec.amount}}</text>
+              <text class="record-remark">{{rec.note || '-'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="person-list" wx:if="{{showSearchResult}}">
+    <view wx:for="{{searchResults}}" wx:key="name" class="person-card card {{item.theme}}">
+      <view class="person-header" bindtap="togglePerson" data-name="{{item.name}}">
+        <view class="person-left">
+          <text class="person-name">{{item.name}}</text>
+          <text class="person-count">{{item.count}}笔 · {{item.books.length}}本簿</text>
+        </view>
+        <view class="person-right">
+          <text class="person-amount">{{item.total}}</text>
+          <view class="card-arrow {{item.expanded ? 'arrow-up' : 'arrow-down'}}"></view>
+        </view>
+      </view>
+
+      <!-- 展开详情 -->
+      <view class="person-detail" wx:if="{{item.expanded}}">
+        <view wx:for="{{item.bookDetails}}" wx:for-item="detail" wx:key="bookId" class="detail-item">
+          <view class="detail-row">
+            <view class="detail-left">
+              <text class="detail-name">{{detail.bookName}}</text>
+              <text class="detail-meta">{{detail.date}} · {{detail.location}}</text>
+            </view>
+            <view class="detail-right">
+              <text class="detail-amount">{{detail.records[0].amount}}</text>
+              <text class="detail-remark">{{detail.records[0].note || ''}}</text>
+            </view>
+          </view>
+          <view class="detail-records" wx:if="{{detail.records.length > 1}}">
+            <view wx:for="{{detail.records}}" wx:for-item="rec" wx:key="_id" wx:if="{{index > 0}}" class="record-row">
+              <text class="record-amount">{{rec.amount}}</text>
+              <text class="record-remark">{{rec.note || '-'}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="empty-search" wx:if="{{searchResults.length === 0}}">
+      <text>未找到相关记录</text>
+    </view>
+  </view>
+</view>

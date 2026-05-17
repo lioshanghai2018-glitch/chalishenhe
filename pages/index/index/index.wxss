@@ -3,6 +3,13 @@
   display: flex;
   align-items: center;
   margin-bottom: 24rpx;
+  position: relative;
+  z-index: 10001;
+}
+
+.container {
+  position: relative;
+  z-index: 10000;
 }
 
 .search-input-wrap {
@@ -79,6 +86,20 @@
   padding: 32rpx 28rpx;
   margin-bottom: 28rpx;
   box-shadow: 0 8rpx 24rpx rgba(44,62,80,0.3);
+  position: relative;
+  z-index: 10001;
+}
+
+.gift-entry-left {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.gift-entry-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
 }
 
 .gift-entry-title {
@@ -119,6 +140,8 @@
   display: flex;
   gap: 8rpx;
   margin-bottom: 24rpx;
+  position: relative;
+  z-index: 10001;
 }
 
 .action-card {
@@ -157,6 +180,8 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16rpx;
+  position: relative;
+  z-index: 10001;
 }
 
 .section-title {
@@ -168,6 +193,11 @@
 .section-more {
   font-size: 24rpx;
   color: #2C3E50;
+}
+
+.book-list {
+  position: relative;
+  z-index: 10001;
 }
 
 .book-card {
@@ -268,6 +298,59 @@
   color: #999;
 }
 
+/* === empty state === */
+.empty-section {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 48rpx 32rpx;
+  text-align: center;
+  margin-bottom: 24rpx;
+  position: relative;
+  z-index: 10001;
+}
+
+.empty-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin: 0 auto 16rpx;
+  border-radius: 50%;
+  border: 3rpx dashed #D4A853;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.empty-icon::after {
+  content: '';
+  width: 32rpx;
+  height: 3rpx;
+  background: #D4A853;
+  position: absolute;
+}
+
+.empty-icon::before {
+  content: '';
+  width: 3rpx;
+  height: 32rpx;
+  background: #D4A853;
+  position: absolute;
+}
+
+.empty-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #2C3E50;
+  display: block;
+}
+
+.empty-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+  display: block;
+}
+
 /* === 浮动+号按钮 === */
 .fab-btn {
   position: fixed;
@@ -281,7 +364,7 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 8rpx 24rpx rgba(44,62,80,0.4);
-  z-index: 100;
+  z-index: 10002;
 }
 
 .fab-icon {
@@ -328,7 +411,7 @@
   right: 0;
   bottom: 0;
   background: rgba(0,0,0,0.5);
-  z-index: 200;
+  z-index: 10003;
   opacity: 0;
   transition: opacity 0.3s;
   pointer-events: none;
@@ -348,7 +431,7 @@
   border-radius: 24rpx 24rpx 0 0;
   padding: 40rpx 32rpx;
   padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
-  z-index: 201;
+  z-index: 10004;
   transform: translateY(100%);
   transition: transform 0.3s;
 }

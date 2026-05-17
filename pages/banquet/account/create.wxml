@@ -1,0 +1,24 @@
+<view class="create-page">
+  <view class="form-card">
+    <view class="form-item">
+      <text class="form-label">账本名称</text>
+      <input class="form-input" placeholder="例如：王芳和李明婚礼" value="{{name}}" bindinput="onNameInput"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">宴席日期</text>
+      <input class="form-input" type="date" value="{{date}}" bindinput="onDateInput"/>
+    </view>
+  </view>
+
+  <view class="form-card">
+    <text class="section-title">支出项目</text>
+    <view class="expense-item-row" wx:for="{{expenses}}" wx:key="key">
+      <text class="expense-key">{{item.name}}</text>
+      <input class="expense-input" type="digit" placeholder="0" value="{{item.amount > 0 ? item.amount : ''}}" bindinput="onExpenseInput" data-index="{{index}}"/>
+    </view>
+  </view>
+
+  <view class="bottom-action">
+    <view class="btn-primary" bindtap="saveAccount">创建账本</view>
+  </view>
+</view>

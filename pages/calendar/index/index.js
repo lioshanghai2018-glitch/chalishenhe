@@ -15,7 +15,9 @@ Page({
     activeSwipeIndex: -1,
     selectedDate: '',
     selectedDateBanquets: [],
-    allMonthEvents: []
+    allMonthEvents: [],
+    saving: false,
+    lastSaveTime: 0
   },
   onLoad() {
     const app = getApp();
@@ -138,9 +140,14 @@ Page({
     this.addEvent();
   },
   async addEvent() {
+    const now = Date.now()
+    if (now - this.data.lastSaveTime < 3000) return
+    if (this.data.saving) return
+    this.setData({ saving: true, lastSaveTime: now })
     const { addForm } = this.data;
     if (!addForm.name || !addForm.date) {
       wx.showToast({ title: '请填写姓名和日期', icon: 'none' });
+      this.setData({ saving: false });
       return;
     }
     try {
@@ -156,11 +163,12 @@ Page({
       const res = await api.createEvent(eventData);
       console.log('[calendar] addEvent res:', res);
       wx.showToast({ title: '添加成功', icon: 'success' });
-      this.setData({ showAddModal: false, addForm: { name: '', date: '', time: '', location: '' } });
+      this.setData({ showAddModal: false, addForm: { name: '', date: '', time: '', location: '' }, saving: false });
       this.loadEvents();
     } catch (err) {
       console.error('addEvent fail:', err);
       wx.showToast({ title: '添加失败: ' + (err.errMsg || err.message || '未知错误'), icon: 'none', duration: 3000 });
+      this.setData({ saving: false });
     }
   },
   onSwipeStart(e) {

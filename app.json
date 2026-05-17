@@ -10,6 +10,7 @@
     "pages/record/give-manual/index",
     "pages/record/voice/index",
     "pages/book/detail/index",
+    "pages/book/total/index",
     "pages/book/overview/index",
     "pages/book/create/index",
     "pages/invite/create/index",
@@ -23,6 +24,7 @@
     "pages/user/invite/index",
     "pages/welcome/redeem/index",
     "pages/banquet/account/account",
+    "pages/banquet/account/create",
     "pages/bill/annual/index"
   ],
   "window": {

@@ -5,7 +5,9 @@ Page({
     name: '',
     amount: '',
     remark: '',
-    addedList: []
+    addedList: [],
+    saving: false,
+    lastSaveTime: 0
   },
   onLoad() {
   },
@@ -25,11 +27,18 @@ Page({
     this.setData({ addedList: this.data.addedList.filter((_, i) => i !== index) });
   },
   onSaveAll() {
+    const now = Date.now()
+    if (now - this.data.lastSaveTime < 3000) {
+      console.log('save blocked, too soon')
+      return
+    }
+    if (this.data.saving) return
+    this.setData({ saving: true, lastSaveTime: now })
     let list = [...this.data.addedList];
     if (this.data.name && this.data.amount) {
       list.push({ id: Date.now(), name: this.data.name, amount: parseFloat(this.data.amount), remark: this.data.remark });
     }
-    if (list.length === 0) { wx.showToast({ title: '请输入姓名和金额', icon: 'none' }); return; }
+    if (list.length === 0) { wx.showToast({ title: '请输入姓名和金额', icon: 'none' }); this.setData({ saving: false }); return; }
     const savePromises = list.map(item => api.createRecord({
       name: item.name,
       amount: item.amount,
@@ -39,10 +48,12 @@ Page({
     }));
     Promise.all(savePromises).then(() => {
       wx.showToast({ title: '已保存' + list.length + '条', icon: 'none' });
+      this.setData({ saving: false })
       setTimeout(() => { wx.navigateBack(); }, 1500);
     }).catch(err => {
       console.error('save error:', err);
       wx.showToast({ title: '保存失败', icon: 'none' });
+      this.setData({ saving: false })
     });
   },
   navigateBack() { wx.navigateBack(); }

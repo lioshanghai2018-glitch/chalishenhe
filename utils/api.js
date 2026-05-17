@@ -14,6 +14,7 @@ module.exports = {
   getBookDetail: (id) => call('books', 'detail', {}, { bookId: id }),
   deleteBook: (id) => call('books', 'delete', {}, { bookId: id }),
   createRecord: (data) => call('records', 'add', data),
+  addRecord: (data) => call('records', 'add', data),
   batchCreate: (items) => Promise.all(items.map(item => call('records', 'add', item))),
   updateRecord: (data) => call('records', 'update', data, { recordId: data.id }),
   deleteRecord: (id, bookId) => call('records', 'delete', { bookId }, { recordId: id }),

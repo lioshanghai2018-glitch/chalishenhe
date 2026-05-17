@@ -112,17 +112,25 @@ Page({
     this.showVoicePanel();
   },
   goGiftRecord() {
-    wx.navigateTo({ url: '/pages/record/gift/index' });
+    wx.navigateTo({ url: '/pages/record/give-manual/index' });
   },
   goMembership() {
     wx.navigateTo({ url: '/pages/user/membership/index' });
   },
   goBookDetail(e) {
     const id = e.currentTarget.dataset.id;
-    wx.navigateTo({ url: '/pages/book/detail/index?id=' + id });
+    if (id) {
+      wx.navigateTo({ url: '/pages/book/detail/index?id=' + id });
+    }
   },
   goAllBooks() {
     wx.navigateTo({ url: '/pages/book/overview/index' });
+  },
+  goToAddRecord() {
+    wx.navigateTo({ url: '/pages/record/give-manual/index' });
+  },
+  goToTotal() {
+    wx.navigateTo({ url: '/pages/book/total/index' });
   },
   onBookLongPress(e) {
     const { id, title, count } = e.currentTarget.dataset;
@@ -198,6 +206,9 @@ Page({
     this.setData({ showActionSheet: false });
     wx.navigateTo({ url: '/pages/book/create/index' });
   },
+  goCreateBook() {
+    wx.navigateTo({ url: '/pages/book/create/index' });
+  },
   showVoicePanel() {
     this.setData({ showVoicePanel: true });
   },
@@ -214,5 +225,6 @@ Page({
   },
   closeExpiredMask() {
     this.setData({ showExpiredMask: false });
-  }
+  },
+  noop() {}
 });

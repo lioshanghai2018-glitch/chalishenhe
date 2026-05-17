@@ -100,7 +100,7 @@
   <view class="edit-book-modal-mask {{showEditBookModal ? 'show' : ''}}" bindtap="closeEditBookModal">
     <view class="edit-book-modal" catchtap="noop">
       <view class="edit-book-header">
-        <text class="edit-book-title">修改礼金簿</text>
+        <text class="edit-book-title">{{bookId ? '修改礼金簿' : '创建礼金簿'}}</text>
       </view>
       <view class="edit-book-form">
         <view class="form-item">
@@ -110,7 +110,7 @@
       </view>
       <view class="modal-actions">
         <view class="btn-cancel" bindtap="closeEditBookModal">取消</view>
-        <view class="btn-confirm" bindtap="onSaveBook">保存</view>
+        <view class="btn-confirm" bindtap="onSaveBook">{{bookId ? '保存' : '创建'}}</view>
       </view>
     </view>
   </view>

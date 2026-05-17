@@ -18,6 +18,15 @@ Page({
   },
   onLoad(options) {
     const id = options.id;
+    const mode = options.mode;
+    if (mode === 'create') {
+      this.setData({ bookId: '', book: { title: '新建礼簿', type: 'wedding', date: '', total: 0, count: 0 }, records: [], bookRecords: [], showEditBookModal: true });
+      return;
+    }
+    if (!id || id === 'undefined' || id === 'null') {
+      this.setData({ book: { title: '暂无礼金簿', type: '', date: '', total: 0, count: 0 }, records: [], bookRecords: [], bookId: '' });
+      return;
+    }
     this.setData({ bookId: id });
     this.loadBookDetail(id);
   },
@@ -27,6 +36,7 @@ Page({
     }
   },
   loadBookDetail(id) {
+    if (!id) return;
     api.getBookDetail(id).then(res => {
       if (res.code === 0 && res.data) {
         const book = res.data.book || res.data
@@ -143,12 +153,21 @@ Page({
       wx.showToast({ title: '请输入名称', icon: 'none' });
       return;
     }
-    api.updateBook({ id: bookId, name: editBookName.trim() }).then(() => {
-      this.setData({ 'book.title': editBookName.trim(), showEditBookModal: false });
-      wx.showToast({ title: '已保存', icon: 'none' });
-    }).catch(() => {
-      wx.showToast({ title: '保存失败', icon: 'none' });
-    });
+    if (!bookId) {
+      api.createBook({ name: editBookName.trim(), type: 'wedding', date: new Date().toISOString().split('T')[0] }).then(() => {
+        wx.showToast({ title: '已创建', icon: 'none' });
+        setTimeout(() => { wx.navigateBack(); }, 1200);
+      }).catch(() => {
+        wx.showToast({ title: '创建失败', icon: 'none' });
+      });
+    } else {
+      api.updateBook({ id: bookId, name: editBookName.trim() }).then(() => {
+        this.setData({ 'book.title': editBookName.trim(), showEditBookModal: false });
+        wx.showToast({ title: '已保存', icon: 'none' });
+      }).catch(() => {
+        wx.showToast({ title: '保存失败', icon: 'none' });
+      });
+    }
   },
   onDeleteBook() {
     const { book, bookRecords } = this.data;

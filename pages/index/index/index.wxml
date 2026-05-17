@@ -14,9 +14,9 @@
   <view class="gift-entry-card">
     <view class="gift-entry-left" bindtap="goAllBooks">
       <view class="gift-entry-title">随礼记录</view>
-      <view class="gift-entry-sub">{{giftCount}}笔 共¥{{giftTotal}}</view>
+      <view class="gift-entry-sub">{{giftCount > 0 ? giftCount + '笔 共¥' + giftTotal : '谁家办事，随了多少'}}</view>
     </view>
-    <view class="gift-entry-action" bindtap="goGiftRecord">
+    <view class="gift-entry-right" bindtap="goGiftRecord">
       <text class="gift-entry-btn-text">记一笔</text>
       <view class="icon-arrow-right"></view>
     </view>
@@ -44,11 +44,10 @@
   <!-- 我的礼金簿 -->
   <view class="section-title-row">
     <text class="section-title">我的礼金簿</text>
-    <text class="section-more" bindtap="goAllBooks">查看详情</text>
+    <text class="section-more" bindtap="goToTotal">查看详情</text>
   </view>
-  <view class="book-list">
-    <view class="book-card card" wx:for="{{receiveBooks}}" wx:key="id" bindtap="goBookDetail" data-id="{{item.id}}"
-    bindlongpress="onBookLongPress" data-id="{{item.id}}" data-title="{{item.title}}" data-count="{{item.count}}">
+  <view class="book-list" wx:if="{{receiveBooks.length > 0}}">
+    <view class="book-card card" wx:for="{{receiveBooks}}" wx:key="id" bindtap="goBookDetail" data-id="{{item.id}}" data-title="{{item.title}}" data-count="{{item.count}}" bindlongpress="onBookLongPress">
       <view class="book-info">
         <text class="book-name">{{item.title}}</text>
         <text class="book-date">{{item.date}}</text>
@@ -60,13 +59,18 @@
       </view>
     </view>
   </view>
+  <view class="empty-section" wx:else bindtap="goCreateBook">
+    <view class="empty-icon icon-add-book"></view>
+    <text class="empty-title">添加礼金簿</text>
+    <text class="empty-desc">为每场宴席建立专属账簿</text>
+  </view>
 
   <!-- 近期宴席 -->
   <view class="section-title-row">
     <text class="section-title">近期宴席</text>
     <text class="section-more" bindtap="goCalendar">日历</text>
   </view>
-  <view class="feast-list card">
+  <view class="feast-list card" wx:if="{{calendars.length > 0}}">
     <view class="feast-item" wx:for="{{calendars}}" wx:key="id" bindtap="goToEventDetail" data-id="{{item.id}}" data-name="{{item.name}}" data-type="{{item.type}}">
       <view class="feast-left">
         <text class="feast-name">{{item.name}}</text>
@@ -77,6 +81,11 @@
         <text class="feast-location">{{item.location}}</text>
       </view>
     </view>
+  </view>
+  <view class="empty-section" wx:else bindtap="goCalendar">
+    <view class="empty-icon icon-add-event"></view>
+    <text class="empty-title">添加近期宴席</text>
+    <text class="empty-desc">不错过每一场重要宴席</text>
   </view>
 </view>
 
