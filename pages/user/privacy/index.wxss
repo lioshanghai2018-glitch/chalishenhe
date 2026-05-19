@@ -126,3 +126,118 @@
 .save-btn.danger {
   background: linear-gradient(135deg, #C0392B, #D44637);
 }
+
+/* 按钮行 */
+.btn-row {
+  display: flex;
+  align-items: center;
+  background: var(--color-bg);
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.btn-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28rpx 0;
+}
+
+.btn-item:active {
+  background: rgba(0,0,0,0.05);
+}
+
+.btn-text {
+  font-size: 28rpx;
+  color: var(--color-text);
+}
+
+.btn-divider {
+  width: 2rpx;
+  height: 48rpx;
+  background: #E0E0E0;
+}
+
+.arrow-icon {
+  width: 12rpx;
+  height: 12rpx;
+  border-right: 3rpx solid #CCC;
+  border-bottom: 3rpx solid #CCC;
+  transform: rotate(-45deg);
+  margin-left: 8rpx;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.modal-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  width: 600rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 40rpx 32rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--color-text);
+  text-align: center;
+  margin-bottom: 32rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.btn-cancel {
+  flex: 1;
+  height: 88rpx;
+  background: #F0F0F0;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-cancel text {
+  font-size: 30rpx;
+  color: #666;
+}
+
+.btn-confirm {
+  flex: 1;
+  height: 88rpx;
+  background: linear-gradient(135deg, #2C3E50, #34495E);
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-confirm text {
+  font-size: 30rpx;
+  color: #FFFFFF;
+  font-weight: bold;
+}

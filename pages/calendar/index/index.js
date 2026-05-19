@@ -8,7 +8,7 @@ Page({
     showAddModal: false,
     showDetailModal: false,
     detailItem: {},
-    addForm: { name: '', date: '', time: '', location: '' },
+    addForm: { name: '', hostName: '', date: '', time: '', location: '' },
     banquetDates: [],
     swipeStartX: 0,
     swipeCurrentX: 0,
@@ -127,16 +127,17 @@ Page({
     }
   },
   toggleAddModal() {
-    const initForm = { name: '', date: this.data.selectedDate || '', time: '11:00', location: '' };
+    const initForm = { name: '', hostName: '', date: this.data.selectedDate || '', time: '11:00', location: '' };
     this.setData({ showAddModal: !this.data.showAddModal, addForm: initForm });
   },
   onNameInput(e) { this.setData({ addForm: { ...this.data.addForm, name: e.detail.value } }); },
+  onHostNameInput(e) { this.setData({ addForm: { ...this.data.addForm, hostName: e.detail.value } }); },
   onDateChange(e) { this.setData({ addForm: { ...this.data.addForm, date: e.detail.value } }); },
   onTimeChange(e) { this.setData({ addForm: { ...this.data.addForm, time: e.detail.value } }); },
   onLocationInput(e) { this.setData({ addForm: { ...this.data.addForm, location: e.detail.value } }); },
   onAddConfirm() {
     const { addForm } = this.data;
-    if (!addForm.name || !addForm.date) { wx.showToast({ title: '请填写姓名和日期', icon: 'none' }); return; }
+    if (!addForm.name || !addForm.date) { wx.showToast({ title: '请填写宴席名称和日期', icon: 'none' }); return; }
     this.addEvent();
   },
   async addEvent() {
@@ -163,7 +164,7 @@ Page({
       const res = await api.createEvent(eventData);
       console.log('[calendar] addEvent res:', res);
       wx.showToast({ title: '添加成功', icon: 'success' });
-      this.setData({ showAddModal: false, addForm: { name: '', date: '', time: '', location: '' }, saving: false });
+      this.setData({ showAddModal: false, addForm: { name: '', hostName: '', date: '', time: '', location: '' }, saving: false });
       this.loadEvents();
     } catch (err) {
       console.error('addEvent fail:', err);

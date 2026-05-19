@@ -1,20 +1,24 @@
 Component({
   data: {
-    selected: 0
+    selected: 0,
+    showActionSheet: false
   },
   methods: {
     switchTab(e) {
       const { index, url } = e.currentTarget.dataset;
-      this.setData({ selected: index });
-      wx.switchTab({ url });
+      console.log('switchTab called:', index, url);
+      this.setData({ selected: Number(index) });
+      wx.switchTab({ url }).catch(err => {
+        console.error('switchTab failed:', err);
+      });
     },
-    onVoiceTap() {
+    onCenterTap() {
       const pages = getCurrentPages();
       const currentPage = pages[pages.length - 1];
-      if (currentPage && typeof currentPage.showVoicePanel === 'function') {
-        currentPage.showVoicePanel();
+      if (currentPage && typeof currentPage.toggleActionSheet === 'function') {
+        currentPage.toggleActionSheet();
       } else {
-        wx.showToast({ title: '语音功能开发中', icon: 'none' });
+        wx.showToast({ title: '请到首页使用', icon: 'none' });
       }
     }
   }

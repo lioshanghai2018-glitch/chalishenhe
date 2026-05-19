@@ -4,9 +4,9 @@
     <text class="tab-text">查礼</text>
   </view>
 
-  <view class="tab-item tab-center" bindtap="onVoiceTap">
+  <view class="tab-item tab-center" bindtap="onCenterTap">
     <view class="center-btn">
-      <view class="icon-mic"></view>
+      <view class="icon-plus"></view>
     </view>
   </view>
 

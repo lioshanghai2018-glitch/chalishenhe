@@ -52,19 +52,20 @@ async function createEvent(openid, data) {
     return { code: -1, message: 'Name and event_date are required' }
   }
 
+  // Store host_name as separate field for matching
   const now = new Date().toISOString()
-  const res = await db.collection('events').add({
-    data: {
-      user_id: openid,
-      name: data.name,
-      event_type: data.event_type || 'other',
-      event_date: data.event_date,
-      event_time: data.event_time || '',
-      location: data.location || '',
-      description: data.description || '',
-      created_at: now
-    }
-  })
+  const eventData = {
+    user_id: openid,
+    name: data.name,           // 宴席名称，如"二舅杀猪"
+    host_name: data.host_name || '',  // 主家姓名，如"二舅"
+    event_type: data.event_type || 'other',
+    event_date: data.event_date,
+    event_time: data.event_time || '',
+    location: data.location || '',
+    description: data.description || '',
+    created_at: now
+  }
+  const res = await db.collection('events').add({ data: eventData })
 
   return { code: 0, data: { _id: res._id }, message: 'Event created' }
 }
@@ -85,6 +86,7 @@ async function updateEvent(openid, eventId, data) {
 
   const updateData = {}
   if (data.name !== undefined) updateData.name = data.name
+  if (data.host_name !== undefined) updateData.host_name = data.host_name
   if (data.event_type !== undefined) updateData.event_type = data.event_type
   if (data.event_date !== undefined) updateData.event_date = data.event_date
   if (data.event_time !== undefined) updateData.event_time = data.event_time

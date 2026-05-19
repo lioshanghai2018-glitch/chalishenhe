@@ -38,6 +38,9 @@ App({
           this.globalData.openid = res.result.openid;
           this.globalData.userId = res.result.openid;
           wx.setStorageSync('openid', res.result.openid);
+          if (res.result.userInfo) {
+            wx.setStorageSync('userInfo', res.result.userInfo);
+          }
           resolve(res.result.openid);
         } else {
           reject(new Error('Login failed: ' + JSON.stringify(res.result)));

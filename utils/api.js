@@ -28,6 +28,7 @@ module.exports = {
   },
   createEvent: (data) => call('events', 'create', data),
   deleteEvent: (id) => call('events', 'delete', {}, { eventId: id }),
+  updateEvent: (id, data) => call('events', 'update', data, { eventId: id }),
   getEvent: (id) => call('events', 'detail', {}, { eventId: id }),
   getOverview: () => call('records', 'overview'),
   listRecords: () => call('records', 'list'),

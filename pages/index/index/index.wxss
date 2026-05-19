@@ -4,12 +4,12 @@
   align-items: center;
   margin-bottom: 24rpx;
   position: relative;
-  z-index: 10001;
+  z-index: 1;
 }
 
 .container {
   position: relative;
-  z-index: 10000;
+  z-index: 1;
 }
 
 .search-input-wrap {
@@ -80,26 +80,28 @@
 .gift-entry-card {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   background: linear-gradient(135deg, #2C3E50, #34495E);
   border-radius: 16rpx;
-  padding: 32rpx 28rpx;
+  padding: 32rpx 0;
   margin-bottom: 28rpx;
   box-shadow: 0 8rpx 24rpx rgba(44,62,80,0.3);
   position: relative;
   z-index: 10001;
 }
 
-.gift-entry-left {
+.gift-entry-left-half {
+  width: 50%;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  padding-left: 28rpx;
 }
 
-.gift-entry-right {
+.gift-entry-right-half {
+  width: 50%;
   display: flex;
   align-items: center;
-  flex-shrink: 0;
+  justify-content: flex-end;
+  padding-right: 28rpx;
 }
 
 .gift-entry-title {
@@ -141,7 +143,7 @@
   gap: 8rpx;
   margin-bottom: 24rpx;
   position: relative;
-  z-index: 10001;
+  z-index: 1;
 }
 
 .action-card {
@@ -181,7 +183,7 @@
   align-items: center;
   margin-bottom: 16rpx;
   position: relative;
-  z-index: 10001;
+  z-index: 1;
 }
 
 .section-title {
@@ -197,13 +199,26 @@
 
 .book-list {
   position: relative;
-  z-index: 10001;
+  z-index: 1;
 }
 
 .book-card {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.book-card-left {
+  width: 50%;
+}
+
+.book-card-right {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 
 .book-name {
@@ -219,11 +234,6 @@
   color: #999;
 }
 
-.book-stats {
-  display: flex;
-  align-items: center;
-}
-
 .book-count {
   font-size: 24rpx;
   color: #999;
@@ -234,12 +244,6 @@
   color: #D4A853;
   font-size: 36rpx;
   font-weight: bold;
-  margin-right: 8rpx;
-}
-
-.book-amount::before {
-  content: '¥';
-  font-size: 24rpx;
 }
 
 .icon-arrow-right-sm {
@@ -251,21 +255,40 @@
 }
 
 /* === 近期宴席 === */
+.feast-list {
+  position: relative;
+  z-index: 1;
+}
+
 .feast-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 28rpx 0;
   border-bottom: 1rpx solid #F0E8E0;
+  position: relative;
+  z-index: 1;
 }
 
 .feast-item:last-child {
   border-bottom: none;
 }
 
+.feast-left, .feast-right {
+  position: relative;
+  z-index: 1;
+  width: 45%;
+}
+
 .feast-left {
   display: flex;
   flex-direction: column;
+}
+
+.feast-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .feast-name {

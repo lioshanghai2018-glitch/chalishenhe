@@ -1,0 +1,17 @@
+<wxml>
+<view class="member-sheet-mask" bindtap="onClose" catchtouchmove="noop" wx:if="{{visible}}">
+  <view class="member-sheet" bindtap="noop">
+    <view class="sheet-content">
+      <view class="sheet-icon">
+        <view class="icon-lock"></view>
+      </view>
+      <view class="sheet-title">{{title}}</view>
+      <view class="sheet-desc">{{description}}</view>
+      <view class="sheet-buttons">
+        <button class="btn-cancel" bindtap="onClose">{{cancelText}}</button>
+        <button class="btn-confirm" bindtap="onConfirm">{{confirmText}}</button>
+      </view>
+    </view>
+  </view>
+</view>
+</wxml>

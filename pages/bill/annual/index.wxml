@@ -19,7 +19,7 @@
     </view>
   </view>
   <view class="no-data-tip" wx:if="{{!hasData}}">
-    <text class="no-data-text">没有人情往来的记录</text>
+    <text class="no-data-text">还没有人情往来记录，逢年过节记得随份心意哦</text>
   </view>
   <view class="stats-row">
     <view class="stat-card">
@@ -59,7 +59,7 @@
       </view>
     </view>
   </view>
-  <canvas canvas-id="posterCanvas" style="width:600rpx;height:1068rpx;" disable-scroll="true"></canvas>
+  <canvas canvas-id="posterCanvas" class="poster-canvas-hidden" style="width:600rpx;height:1068rpx;" disable-scroll="true"></canvas>
   <view class="share-btn-wrap" wx:if="{{hasData}}">
     <view class="share-btn" bindtap="generatePoster">
       <text class="share-btn-text">生成年度海报</text>

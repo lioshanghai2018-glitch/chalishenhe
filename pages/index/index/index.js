@@ -179,6 +179,7 @@ Page({
   goToEventDetail(e) {
     const id = e.currentTarget.dataset.id;
     const name = e.currentTarget.dataset.name;
+    console.log('goToEventDetail called:', id, name);
     wx.navigateTo({ url: '/pages/event/detail/index?id=' + id + '&name=' + encodeURIComponent(name) });
   },
   toggleActionSheet() {

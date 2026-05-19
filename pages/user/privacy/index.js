@@ -2,8 +2,10 @@ Page({
   data: {
     privacyEnabled: false,
     hasPassword: false,
-    password: '',
-    confirmPassword: '',
+    showSetPasswordModal: false,
+    showChangePasswordModal: false,
+    setPassword: '',
+    setConfirmPassword: '',
     currentPassword: '',
     newPassword: '',
     confirmNewPassword: ''
@@ -20,10 +22,8 @@ Page({
     const enabled = e.detail.value;
     if (enabled) {
       if (!this.data.hasPassword) {
-        wx.showToast({ title: '请先设置密码', icon: 'none' });
-        // 阻止开启
-        this.setData({ privacyEnabled: false });
-        return;
+        // 弹出设置密码弹窗
+        this.setData({ showSetPasswordModal: true, privacyEnabled: true });
       }
     } else {
       if (this.data.hasPassword) {
@@ -36,7 +36,6 @@ Page({
               wx.removeStorageSync('privacyEnabled');
               wx.removeStorageSync('privacyPassword');
               this.setData({ privacyEnabled: false, hasPassword: false });
-              // 通知其他页面
               const app = getApp();
               app.globalData.needPassword = false;
               app.globalData.isUnlocked = false;
@@ -51,30 +50,38 @@ Page({
     }
     this.setData({ privacyEnabled: enabled });
     wx.setStorageSync('privacyEnabled', enabled);
-    // 通知其他页面
     const app = getApp();
     app.globalData.needPassword = enabled;
   },
-  onPasswordInput(e) {
-    this.setData({ password: e.detail.value });
+  closeSetPasswordModal() {
+    this.setData({ showSetPasswordModal: false, setPassword: '', setConfirmPassword: '', privacyEnabled: false });
   },
-  onConfirmPasswordInput(e) {
-    this.setData({ confirmPassword: e.detail.value });
+  onSetPasswordInput(e) {
+    this.setData({ setPassword: e.detail.value });
   },
-  onSavePassword() {
-    const { password, confirmPassword } = this.data;
-    if (!password || password.length !== 6) {
+  onSetConfirmPasswordInput(e) {
+    this.setData({ setConfirmPassword: e.detail.value });
+  },
+  onConfirmSetPassword() {
+    const { setPassword, setConfirmPassword } = this.data;
+    if (!setPassword || setPassword.length !== 6) {
       wx.showToast({ title: '请输入6位密码', icon: 'none' });
       return;
     }
-    if (password !== confirmPassword) {
+    if (setPassword !== setConfirmPassword) {
       wx.showToast({ title: '两次密码不一致', icon: 'none' });
       return;
     }
-    wx.setStorageSync('privacyPassword', password);
+    wx.setStorageSync('privacyPassword', setPassword);
     wx.setStorageSync('privacyEnabled', true);
-    this.setData({ hasPassword: true, privacyEnabled: true, password: '', confirmPassword: '' });
+    this.setData({ hasPassword: true, showSetPasswordModal: false, setPassword: '', setConfirmPassword: '' });
     wx.showToast({ title: '密码已保存', icon: 'none' });
+  },
+  onShowChangePassword() {
+    this.setData({ showChangePasswordModal: true, currentPassword: '', newPassword: '', confirmNewPassword: '' });
+  },
+  closeChangePasswordModal() {
+    this.setData({ showChangePasswordModal: false });
   },
   onCurrentPasswordInput(e) {
     this.setData({ currentPassword: e.detail.value });
@@ -85,7 +92,7 @@ Page({
   onConfirmNewPasswordInput(e) {
     this.setData({ confirmNewPassword: e.detail.value });
   },
-  onChangePassword() {
+  onConfirmChangePassword() {
     const { currentPassword, newPassword, confirmNewPassword } = this.data;
     const savedPassword = wx.getStorageSync('privacyPassword');
     if (currentPassword !== savedPassword) {
@@ -101,8 +108,47 @@ Page({
       return;
     }
     wx.setStorageSync('privacyPassword', newPassword);
-    this.setData({ currentPassword: '', newPassword: '', confirmNewPassword: '' });
+    this.setData({ showChangePasswordModal: false });
     wx.showToast({ title: '密码已修改', icon: 'none' });
+  },
+  onResetPassword() {
+    wx.showModal({
+      title: '密码重置',
+      content: '将通过微信人脸识别验证后重置密码',
+      confirmText: '确认',
+      success: (res) => {
+        if (res.confirm) {
+          wx.checkIsSupportSoterAuthentication({
+            success: (res) => {
+              if (res.supportMode && res.supportMode.includes('faccial')) {
+                wx.startSoterAuthentication({
+                  requestAuthModes: ['faccial'],
+                  challenge: 'reset_password',
+                  authContent: '验证身份后重置密码',
+                  success: () => {
+                    wx.removeStorageSync('privacyPassword');
+                    wx.removeStorageSync('privacyEnabled');
+                    this.setData({ privacyEnabled: false, hasPassword: false });
+                    const app = getApp();
+                    app.globalData.needPassword = false;
+                    app.globalData.isUnlocked = false;
+                    wx.showToast({ title: '密码已重置', icon: 'none' });
+                  },
+                  fail: () => {
+                    wx.showToast({ title: '验证失败', icon: 'none' });
+                  }
+                });
+              } else {
+                wx.showToast({ title: '当前设备不支持人脸识别', icon: 'none' });
+              }
+            },
+            fail: () => {
+              wx.showToast({ title: '设备不支持', icon: 'none' });
+            }
+          });
+        }
+      }
+    });
   },
   onClosePrivacy() {
     wx.showModal({

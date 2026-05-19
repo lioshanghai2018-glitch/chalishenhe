@@ -170,3 +170,118 @@
 }
 .balance-text.positive { color: #D4A853; }
 .balance-text.negative { color: #C0392B; }
+.bottom-action {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, #2C3E50, #34495E);
+  color: #FFFFFF;
+  border-radius: 8rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  text-align: center;
+}
+
+.edit-modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.edit-modal-mask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.edit-modal {
+  width: 600rpx;
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 32rpx;
+}
+.modal-header {
+  margin-bottom: 24rpx;
+}
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #2C3E50;
+  text-align: center;
+}
+.form-item {
+  margin-bottom: 20rpx;
+}
+.form-label {
+  font-size: 26rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  background: #F8F6F2;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+.date-picker, .time-picker {
+  width: 100%;
+  height: 80rpx;
+  background: #F8F6F2;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 20rpx;
+  box-sizing: border-box;
+}
+.picker-value {
+  font-size: 28rpx;
+  color: #2C3E50;
+}
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+.btn-cancel {
+  flex: 1;
+  height: 88rpx;
+  background: #F0F0F0;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #666;
+}
+.btn-confirm {
+  flex: 1;
+  height: 88rpx;
+  background: linear-gradient(135deg, #2C3E50, #34495E);
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #FFFFFF;
+  font-weight: bold;
+}

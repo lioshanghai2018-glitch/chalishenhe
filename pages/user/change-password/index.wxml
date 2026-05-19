@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="top-bar">
+    <view class="back-btn" bindtap="goBack">
+      <view class="back-arrow"></view>
+    </view>
+    <text class="page-title">修改密码</text>
+  </view>
+
+  <view class="content">
+    <view class="card">
+      <view class="form-item">
+        <text class="form-label">当前密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请输入当前密码" value="{{currentPassword}}" bindinput="onCurrentPasswordInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">新密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请输入新密码" value="{{newPassword}}" bindinput="onNewPasswordInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">确认新密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请再次输入新密码" value="{{confirmNewPassword}}" bindinput="onConfirmNewPasswordInput" />
+      </view>
+      <view class="error-hint" wx:if="{{showError}}">当前密码不正确</view>
+      <view class="error-hint" wx:if="{{showMismatchError}}">两次密码输入不一致</view>
+    </view>
+  </view>
+
+  <view class="bottom-bar">
+    <view class="btn-confirm" bindtap="onConfirm"><text>确认修改</text></view>
+  </view>
+</view>

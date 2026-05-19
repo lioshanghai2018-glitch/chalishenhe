@@ -1,147 +1,151 @@
-<view class="container">
+<view class="page">
   <!-- 用户头部 -->
-  <view class="user-header card" bindtap="goMembership">
-    <view class="avatar"></view>
-    <view class="user-info">
-      <text class="user-name">亲爱的用户</text>
-      <view class="user-badge">
-        <text class="badge-vip" wx:if="{{isVip}}">会员</text>
-        <text class="badge-free" wx:else>非会员</text>
-      </view>
+  <view class="profile-section" bindtap="showProfileActionSheet">
+    <view class="avatar">
+      <image class="avatar-img" src="{{avatarUrl}}" wx:if="{{avatarUrl}}" />
+      <text class="avatar-text" wx:else>{{avatarText}}</text>
     </view>
-    <view class="user-upgrade">
-      <text class="upgrade-text">{{isVip ? '续费管理' : '开通会员'}}</text>
-      <view class="icon-arrow-right-sm"></view>
+    <view class="profile-info">
+      <view class="greeting-text" wx:if="{{!nickName}}">Hi~朋友</view>
+      <view class="nickname-display" wx:else>{{nickName}}</view>
+      <text class="profile-sub">免费开源版</text>
     </view>
   </view>
 
-  <!-- 会员卡片 -->
-  <view class="member-card card" wx:if="{{isVip}}" bindtap="goMembership">
-    <view class="member-info-row">
-      <text class="member-label">会员状态</text>
-      <text class="member-value">有效</text>
-    </view>
-    <view class="member-info-row">
-      <text class="member-label">到期时间</text>
-      <text class="member-value">{{expireDate}}</text>
-    </view>
-    <view class="member-actions">
-      <view class="action-btn-primary" bindtap="goInvite">
-        <text>邀请好友</text>
+  <!-- 数据统计 -->
+  <view class="stats-card">
+    <view class="stats-inner">
+      <view class="stat-item" bindtap="goGiftRecords">
+        <text class="stat-value">{{giftCount}}</text>
+        <text class="stat-label">人情笔数</text>
       </view>
-      <view class="action-btn-secondary" bindtap="goMembership">
-        <text>续费</text>
+      <view class="stat-divider">
+        <view class="divider-line"></view>
+        <view class="divider-dot"></view>
+        <view class="divider-line"></view>
       </view>
+      <view class="stat-item" bindtap="goReceiveTotal">
+        <text class="stat-value">{{receiveTotal}}</text>
+        <text class="stat-label">礼金总计</text>
+      </view>
+      <view class="stat-divider">
+        <view class="divider-line"></view>
+        <view class="divider-dot"></view>
+        <view class="divider-line"></view>
+      </view>
+      <view class="stat-item" bindtap="goGiveRecords">
+        <text class="stat-value">{{giveTotal}}</text>
+        <text class="stat-label">随礼总计</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 喝杯奶茶 -->
+  <view class="support-card" bindtap="showQrModal">
+    <view class="support-content">
+      <view class="support-text">
+        <text class="support-title">喝杯奶茶</text>
+        <text class="support-desc">一个纯手工代码的免费工具，如果对您有帮助，请作者喝杯奶茶吧</text>
+      </view>
+      <view class="arrow-icon"></view>
+    </view>
+  </view>
+
+  <!-- 合作开发 -->
+  <view class="cooperate-card" bindtap="copyWechat">
+    <view class="cooperate-content">
+      <view class="cooperate-text">
+        <text class="cooperate-title">合作开发</text>
+        <text class="cooperate-desc">如需合作开发小程序请联系:daodaoyu13</text>
+      </view>
+      <view class="arrow-icon"></view>
     </view>
   </view>
 
   <!-- 隐私锁 -->
-  <view class="card" bindtap="goPrivacy">
-    <view class="setting-row">
-      <view class="setting-left">
-        <view class="icon-lock"></view>
-        <view class="setting-info">
-          <text class="setting-title">隐私锁</text>
-          <text class="setting-desc">开启后查看礼簿需输入密码</text>
-        </view>
-      </view>
-      <view class="setting-right">
-        <text class="setting-status {{privacyEnabled ? 'active' : ''}}">{{privacyEnabled ? '已开启' : '未开启'}}</text>
-        <view class="icon-arrow-right-sm"></view>
-      </view>
+  <view class="privacy-card">
+    <text class="privacy-text">隐私锁</text>
+    <switch class="privacy-switch" checked="{{privacyEnabled}}" bindchange="onPrivacySwitch" />
+  </view>
+  <view class="privacy-btns" wx:if="{{privacyEnabled}}">
+    <view class="privacy-btn" bindtap="goChangePassword">修改密码</view>
+    <view class="privacy-btn" bindtap="goResetPassword">重置密码</view>
+  </view>
+
+  <!-- 关于卡片 -->
+  <view class="about-card">
+    <view class="about-item" bindtap="goHelp">
+      <text class="about-text">使用帮助</text>
+      <view class="arrow-icon"></view>
+    </view>
+    <view class="about-divider"></view>
+    <view class="about-item" bindtap="goAbout">
+      <text class="about-text">关于查礼</text>
+      <view class="arrow-icon"></view>
     </view>
   </view>
 
-  <!-- 权益说明 -->
-  <view class="benefits-card card">
-    <text class="benefits-title">会员权益</text>
-    <view class="benefits-grid">
-      <view class="benefit-col">
-        <view class="benefit-item">
-          <text class="benefit-title">无限簿册</text>
-          <text class="benefit-desc">随记随建不封顶</text>
-        </view>
-        <view class="benefit-item">
-          <text class="benefit-title">云端备份</text>
-          <text class="benefit-desc">换手机数据不丢</text>
-        </view>
-        <view class="benefit-item">
-          <text class="benefit-title">办事通知</text>
-          <text class="benefit-desc">生成邀请卡分享亲友</text>
-        </view>
-      </view>
-      <view class="benefit-col">
-        <view class="benefit-item">
-          <text class="benefit-title">宴席提醒</text>
-          <text class="benefit-desc">提前提醒不忘随礼</text>
-        </view>
-        <view class="benefit-item">
-          <text class="benefit-title">人情账本</text>
-          <text class="benefit-desc">跨簿统计回礼有数</text>
-        </view>
-        <view class="benefit-item">
-          <text class="benefit-title">语音查礼</text>
-          <text class="benefit-desc">说句话就能查记录</text>
-        </view>
-      </view>
+  <view class="bottom-space"></view>
+</view>
+
+<!-- +号弹窗 -->
+<view class="action-sheet-mask {{showActionSheet ? 'show' : ''}}" bindtap="toggleActionSheet"></view>
+<view class="action-sheet {{showActionSheet ? 'show' : ''}}" catchtap="noop">
+  <view class="action-sheet-items" catchtap="noop">
+    <view class="action-item" bindtap="goPhotoRecord">
+      <image class="action-icon-svg" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%232C3E50%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M14.5%204h-5L7%207H4a2%202%200%200%200-2%202v9a2%202%200%200%200%202%202h16a2%202%200%200%200%202-2V9a2%202%200%200%200-2-2h-3l-2.5-3z%27%2F%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2713%27%20r%3D%273%27%2F%3E%3C%2Fsvg%3E" mode="aspectFit"/>
+      <text class="action-label">拍照记礼</text>
+    </view>
+    <view class="action-item" bindtap="goInviteCreate">
+      <image class="action-icon-svg" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%232C3E50%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%272%27%20y%3D%274%27%20width%3D%2720%27%20height%3D%2716%27%20rx%3D%272%27%2F%3E%3Cpath%20d%3D%27m22%207-10%207L2%207%27%2F%3E%3C%2Fsvg%3E" mode="aspectFit"/>
+      <text class="action-label">办事通知</text>
+    </view>
+    <view class="action-item" bindtap="goNewBook">
+      <image class="action-icon-svg" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2728%27%20height%3D%2728%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%232C3E50%27%20stroke-width%3D%271.5%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%2019.5A2.5%202.5%200%200%201%206.5%2017H20%27%2F%3E%3Cpath%20d%3D%27M6.5%202H20v20H6.5A2.5%202.5%200%200%201%204%2019.5v-15A2.5%202.5%200%200%201%206.5%202z%27%2F%3E%3C%2Fsvg%3E" mode="aspectFit"/>
+      <text class="action-label">新建礼簿</text>
     </view>
   </view>
+</view>
 
-  <!-- 底部功能 -->
-  <view class="card bottom-links">
-    <view class="link-item" bindtap="onHelp">
-      <text class="link-text">使用帮助</text>
-      <view class="icon-arrow-right-sm"></view>
+<!-- 微信二维码弹窗 -->
+<view class="qr-mask {{showQrModal ? 'show' : ''}}" bindtap="hideQrModal">
+  <view class="qr-modal" catchtap="catchTap">
+    <text class="modal-title">喝杯奶茶</text>
+    <view class="qr-frame">
+      <image class="qr-image" src="https://mp-c0c0995d-6847-4211-8cd1-153d3f8f79ea.cdn.bspapp.com/shoukuanma1.png" />
     </view>
-    <view class="link-item" bindtap="onContact">
-      <text class="link-text">联系客服</text>
-      <view class="icon-arrow-right-sm"></view>
-    </view>
-    <view class="link-item" bindtap="onAbout">
-      <text class="link-text">关于我们</text>
-      <view class="icon-arrow-right-sm"></view>
+    <text class="modal-tip">扫码打赏，感谢支持</text>
+    <view class="modal-close" bindtap="hideQrModal">
+      <text>关闭</text>
     </view>
   </view>
+</view>
 
-  <!-- 密码弹窗 -->
-  <view class="password-modal-mask {{showPasswordModal ? 'show' : ''}}">
-    <view class="password-modal">
-      <view class="modal-header">
-        <text class="modal-title">请输入密码</text>
-      </view>
-      <view class="password-dots">
-        <view class="dot-item {{password.length >= 1 ? 'filled' : ''}}"></view>
-        <view class="dot-item {{password.length >= 2 ? 'filled' : ''}}"></view>
-        <view class="dot-item {{password.length >= 3 ? 'filled' : ''}}"></view>
-        <view class="dot-item {{password.length >= 4 ? 'filled' : ''}}"></view>
-        <view class="dot-item {{password.length >= 5 ? 'filled' : ''}}"></view>
-        <view class="dot-item {{password.length >= 6 ? 'filled' : ''}}"></view>
-      </view>
-      <view class="error-hint" wx:if="{{showPasswordError}}">密码错误，请重试</view>
-      <view class="keyboard">
-        <view class="keyboard-row">
-          <view class="key-item" bindtap="onKeyTap" data-key="1">1</view>
-          <view class="key-item" bindtap="onKeyTap" data-key="2">2</view>
-          <view class="key-item" bindtap="onKeyTap" data-key="3">3</view>
-        </view>
-        <view class="keyboard-row">
-          <view class="key-item" bindtap="onKeyTap" data-key="4">4</view>
-          <view class="key-item" bindtap="onKeyTap" data-key="5">5</view>
-          <view class="key-item" bindtap="onKeyTap" data-key="6">6</view>
-        </view>
-        <view class="keyboard-row">
-          <view class="key-item" bindtap="onKeyTap" data-key="7">7</view>
-          <view class="key-item" bindtap="onKeyTap" data-key="8">8</view>
-          <view class="key-item" bindtap="onKeyTap" data-key="9">9</view>
-        </view>
-        <view class="keyboard-row">
-          <view class="key-item key-empty"></view>
-          <view class="key-item" bindtap="onKeyTap" data-key="0">0</view>
-          <view class="key-item key-delete" bindtap="onKeyDelete">
-            <text class="delete-text">删除</text>
-          </view>
-        </view>
-      </view>
+<!-- 合作开发弹窗 -->
+<view class="contact-mask {{showCooperateModal ? 'show' : ''}}" bindtap="hideCooperateModal">
+  <view class="contact-modal" catchtap="catchTap">
+    <text class="modal-title">合作开发</text>
+    <text class="contact-value">daodaoyu13</text>
+    <view class="contact-btn" bindtap="copyWechat">
+      <text>复制微信号</text>
+    </view>
+    <view class="modal-close" bindtap="hideCooperateModal">
+      <text>关闭</text>
+    </view>
+  </view>
+</view>
+
+<!-- 设置密码弹窗 -->
+<view class="password-mask {{showSetPasswordModal ? 'show' : ''}}" bindtap="onSetPasswordBack">
+  <view class="password-modal" catchtap="catchTap">
+    <text class="password-title">{{setPasswordStep === 1 ? '设置密码' : '确认密码'}}</text>
+    <input class="password-input" type="number" maxlength="6" password placeholder="请输入6位密码" value="{{setPasswordStep === 1 ? newPassword : confirmPassword}}" bindinput="onSetPasswordInput" />
+    <view class="error-hint {{showSetPasswordError ? 'show' : ''}}">
+      <text>{{setPasswordError}}</text>
+    </view>
+    <view class="set-password-btns">
+      <view class="set-password-btn cancel" bindtap="onSetPasswordBack">取消</view>
+      <view class="set-password-btn confirm" bindtap="onSetPasswordNext">{{setPasswordStep === 1 ? '下一步' : '完成'}}</view>
     </view>
   </view>
 </view>

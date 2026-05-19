@@ -22,11 +22,11 @@
       </button>
 
       <!-- 试用提示 -->
-      <text class="trial-text">新用户即刻开启 7 天免费试用</text>
+      <text class="trial-text">你负责走心 我负责记录</text>
 
       <!-- 兑换码 -->
       <view class="redeem-btn" bindtap="handleRedeem">
-        <text class="redeem-text">兑换码</text>
+        <text class="redeem-text">查礼用户协议与隐私政策</text>
         <text class="redeem-arrow">›</text>
       </view>
     </view>
@@ -45,4 +45,90 @@
 
   <!-- 错误提示 -->
   <view class="error-toast" wx:if="{{errorMsg}}">{{errorMsg}}</view>
+
+  <!-- 密码弹窗 -->
+  <view class="password-mask {{showPasswordModal ? 'show' : ''}}">
+    <view class="password-modal">
+      <text class="password-title">请输入密码</text>
+      <view class="password-dots">
+        <view class="dot {{password.length >= 1 ? 'filled' : ''}}"></view>
+        <view class="dot {{password.length >= 2 ? 'filled' : ''}}"></view>
+        <view class="dot {{password.length >= 3 ? 'filled' : ''}}"></view>
+        <view class="dot {{password.length >= 4 ? 'filled' : ''}}"></view>
+        <view class="dot {{password.length >= 5 ? 'filled' : ''}}"></view>
+        <view class="dot {{password.length >= 6 ? 'filled' : ''}}"></view>
+      </view>
+      <text class="error-hint {{showPasswordError ? 'show' : ''}}">密码错误，请重试</text>
+      <view class="keyboard">
+        <view class="keyboard-row">
+          <view class="key" bindtap="onKeyTap" data-key="1"><text>1</text></view>
+          <view class="key" bindtap="onKeyTap" data-key="2"><text>2</text></view>
+          <view class="key" bindtap="onKeyTap" data-key="3"><text>3</text></view>
+        </view>
+        <view class="keyboard-row">
+          <view class="key" bindtap="onKeyTap" data-key="4"><text>4</text></view>
+          <view class="key" bindtap="onKeyTap" data-key="5"><text>5</text></view>
+          <view class="key" bindtap="onKeyTap" data-key="6"><text>6</text></view>
+        </view>
+        <view class="keyboard-row">
+          <view class="key" bindtap="onKeyTap" data-key="7"><text>7</text></view>
+          <view class="key" bindtap="onKeyTap" data-key="8"><text>8</text></view>
+          <view class="key" bindtap="onKeyTap" data-key="9"><text>9</text></view>
+        </view>
+        <view class="keyboard-row">
+          <view class="key key-empty"></view>
+          <view class="key" bindtap="onKeyTap" data-key="0"><text>0</text></view>
+          <view class="key key-del" bindtap="onKeyDelete">
+            <text class="del-text">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 用户协议弹窗 -->
+  <view class="privacy-mask {{showPrivacyModal ? 'show' : ''}}" bindtap="closePrivacyModal">
+    <view class="privacy-modal" catchtap="noop">
+      <view class="privacy-header">
+        <text class="privacy-title">查礼用户协议与隐私政策</text>
+        <view class="privacy-close" bindtap="closePrivacyModal">
+          <text>×</text>
+        </view>
+      </view>
+      <scroll-view class="privacy-content" scroll-y>
+        <text class="privacy-text">登录即表示您同意本协议。</text>
+        <text class="privacy-text">一、服务说明</text>
+        <text class="privacy-text">查礼是一款人情往来记录工具，帮助用户记录和管理随礼、宴席等人情信息。</text>
+        <text class="privacy-text">二、信息收集与使用</text>
+        <text class="privacy-text">微信授权信息：openid（用于账号识别）、昵称和头像（由您主动设置）</text>
+        <text class="privacy-text">您主动录入的信息：礼簿名称、随礼记录、宴席信息等</text>
+        <text class="privacy-text">设备信息：操作系统版本、设备型号（仅用于兼容性适配）</text>
+        <text class="privacy-text">以上信息仅用于为您提供记录、提醒、数据同步等服务，绝不会用于商业推广或出售给第三方</text>
+        <text class="privacy-text">三、数据归属与保护</text>
+        <text class="privacy-text">您记录的所有数据归您所有</text>
+        <text class="privacy-text">我们不会主动查看、使用或向第三方分享您的数据</text>
+        <text class="privacy-text">数据存储在微信云开发服务器，符合微信安全标准</text>
+        <text class="privacy-text">您可随时导出或删除自己的全部数据</text>
+        <text class="privacy-text">法律法规要求披露的除外</text>
+        <text class="privacy-text">四、您的权利</text>
+        <text class="privacy-text">查看、修改、删除您的数据</text>
+        <text class="privacy-text">导出您的全部数据</text>
+        <text class="privacy-text">注销账号并删除全部数据</text>
+        <text class="privacy-text">五、免责条款</text>
+        <text class="privacy-text">本工具仅提供记录辅助，不构成任何人情往来的法律建议或义务证明</text>
+        <text class="privacy-text">因不可抗力、系统故障等导致的数据异常，我们将尽力恢复但不承担赔偿责任</text>
+        <text class="privacy-text">您的人情往来行为由您自行决定，本工具不对任何人情决策负责</text>
+        <text class="privacy-text">六、行为规范</text>
+        <text class="privacy-text">不得利用本工具从事违法违规活动</text>
+        <text class="privacy-text">不得恶意攻击、入侵系统或干扰正常服务</text>
+        <text class="privacy-text">违反上述规定的，我们有权暂停或终止服务</text>
+        <text class="privacy-text">七、协议修改</text>
+        <text class="privacy-text">我们有权修改本协议，修改后将在小程序内通知，继续使用视为同意修改后的协议。</text>
+        <text class="privacy-text">八、未成年人保护</text>
+        <text class="privacy-text">本工具不针对14岁以下未成年人，我们不会主动收集未成年人信息。</text>
+        <text class="privacy-text">九、联系方式</text>
+        <text class="privacy-text">如对本协议有疑问，请通过小程序内"意见反馈"联系我们。</text>
+      </scroll-view>
+    </view>
+  </view>
 </view>

@@ -21,92 +21,105 @@ Page({
     try {
       const db = wx.cloud.database();
       const _ = db.command;
-      const startDate = new Date(year, 0, 1);
-      const endDate = new Date(year + 1, 0, 1);
-      const countResult = await db.collection('gifts').where({
-        direction: 'give',
-        date: _.gte(startDate).and(_.lt(endDate))
-      }).count();
-      const total = countResult.total;
-      if (total === 0) {
+      const yearStr = String(year);
+      const nextYearStr = String(year + 1);
+
+      // 查询 records 中 direction='give' 且日期在年份范围内
+      const recordRes = await db.collection('records')
+        .where({
+          user_id: wx.getStorageSync('openid'),
+          direction: 'give',
+          date: _.gte(yearStr + '-01-01').and(_.lt(nextYearStr + '-01-01'))
+        })
+        .get();
+
+      const allRecords = recordRes.data;
+      const giftCount = allRecords.length;
+
+      if (giftCount === 0) {
+        // 查询宴席数量（今年新建的宴席）
+        const banquetRes = await db.collection('events')
+          .where({
+            user_id: wx.getStorageSync('openid'),
+            created_at: _.gte(new Date(yearStr + '-01-01')).and(_.lt(new Date(nextYearStr + '-01-01')))
+          })
+          .count();
+
         this.setData({
           totalAmount: 0, totalAmountDisplay: '0',
-          giftCount: 0, banquetCount: 0,
+          giftCount: 0, banquetCount: banquetRes.total || 0,
           maxAmount: 0, maxAmountDisplay: '0',
           monthlyData: this.initEmptyMonths(),
           topRecipients: [], hasData: false
         });
         return;
       }
-      let allRecords = [];
-      const batchSize = 20;
-      for (let i = 0; i < total; i += batchSize) {
-        const res = await db.collection('gifts').where({
-          direction: 'give',
-          date: _.gte(startDate).and(_.lt(endDate))
-        }).skip(i).limit(batchSize).get();
-        allRecords = allRecords.concat(res.data);
-      }
+
+      // 计算统计数据
       let totalAmount = 0, maxAmount = 0;
       let monthlyAmounts = new Array(12).fill(0);
       let recipientMap = {};
+
       allRecords.forEach(record => {
         const amount = record.amount || 0;
         totalAmount += amount;
         if (amount > maxAmount) maxAmount = amount;
-        const month = new Date(record.date).getMonth();
-        monthlyAmounts[month] += amount;
-        const key = record.name || 'unknown';
+
+        // 解析月份
+        const dateStr = record.date || '';
+        const monthMatch = dateStr.match(/-(\d{2})-/);
+        const month = monthMatch ? parseInt(monthMatch[1], 10) - 1 : 0;
+        if (month >= 0 && month < 12) {
+          monthlyAmounts[month] += amount;
+        }
+
+        // 人情排行榜
+        const key = record.name || '未知';
         if (!recipientMap[key]) {
-          recipientMap[key] = { name: record.name || 'unknown', relation: record.relation || '', amount: 0 };
+          recipientMap[key] = { name: record.name || '未知', relation: record.relation || '', amount: 0 };
         }
         recipientMap[key].amount += amount;
       });
+
+      // 查询宴席数量（今年新建的宴席，包括已删除的无法统计，因为删除后记录不存在）
+      const banquetRes = await db.collection('events')
+        .where({
+          user_id: wx.getStorageSync('openid'),
+          created_at: _.gte(new Date(yearStr + '-01-01')).and(_.lt(new Date(nextYearStr + '-01-01')))
+        })
+        .count();
+
+      // 月度趋势图数据
       const maxMonthly = Math.max(...monthlyAmounts, 1);
       const monthlyData = monthlyAmounts.map((amount, index) => ({
         month: index + 1, amount,
         barHeight: amount > 0 ? Math.max((amount / maxMonthly) * 100, 4) : 0
       }));
+
+      // 人情排行榜，取前5，姓名中间字符用*代替
       const topRecipients = Object.values(recipientMap)
         .sort((a, b) => b.amount - a.amount).slice(0, 5)
-        .map(r => ({ ...r, amount: r.amount.toLocaleString() }));
-      const banquetRes = await db.collection('banquets').where({
-        date: _.gte(startDate).and(_.lt(endDate))
-      }).count();
+        .map(r => ({ ...r, name: this.maskName(r.name), amount: r.amount.toLocaleString() }));
+
       this.setData({
         totalAmount, totalAmountDisplay: totalAmount.toLocaleString(),
-        giftCount: allRecords.length, banquetCount: banquetRes.total,
+        giftCount, banquetCount: banquetRes.total || 0,
         maxAmount, maxAmountDisplay: maxAmount.toLocaleString(),
         monthlyData, topRecipients, hasData: true
       });
     } catch (err) {
       console.error('loadYearData error:', err);
-      this.loadDemoData();
+      this.setData({ hasData: false });
     }
-  },
-  loadDemoData() {
-    const demoMonthly = [800, 0, 1200, 600, 0, 2000, 500, 0, 1500, 800, 0, 2400];
-    const maxM = Math.max(...demoMonthly, 1);
-    this.setData({
-      totalAmount: 9800, totalAmountDisplay: '9,800',
-      giftCount: 18, banquetCount: 4,
-      maxAmount: 2000, maxAmountDisplay: '2,000',
-      monthlyData: demoMonthly.map((v, i) => ({
-        month: i + 1, amount: v,
-        barHeight: v > 0 ? Math.max((v / maxM) * 100, 4) : 0
-      })),
-      topRecipients: [
-        { name: '王建国', relation: '同事', amount: '2,000' },
-        { name: '李明', relation: '同学', amount: '1,600' },
-        { name: '张丽', relation: '表姐', amount: '1,200' },
-        { name: '赵强', relation: '邻居', amount: '1,000' },
-        { name: '刘芳', relation: '朋友', amount: '800' }
-      ],
-      hasData: true
-    });
   },
   initEmptyMonths() {
     return Array.from({ length: 12 }, (_, i) => ({ month: i + 1, amount: 0, barHeight: 0 }));
+  },
+  maskName(name) {
+    if (!name || name.length < 2) return name || '未知';
+    const len = name.length;
+    if (len <= 2) return name[0] + '*';
+    return name.substring(0, Math.ceil(len / 2)) + '*' + name.substring(Math.ceil(len / 2));
   },
   prevYear() {
     const years = this.data.availableYears;

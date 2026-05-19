@@ -1,0 +1,24 @@
+<view class="password-sheets-mask" bindtap="onMaskTap" catchtouchmove="noop" wx:if="{{visible}}">
+  <view class="password-sheets" catchtap="noop">
+    <view class="sheets-header">
+      <text class="sheets-title">设置隐私密码</text>
+    </view>
+    <view class="sheets-content">
+      <view class="form-item">
+        <input class="form-input" type="number" maxlength="6" password placeholder="请输入6位数字密码" value="{{password}}" bindinput="onPasswordInput" />
+      </view>
+      <view class="form-item">
+        <input class="form-input" type="number" maxlength="6" password placeholder="请再次输入密码确认" value="{{confirmPassword}}" bindinput="onConfirmPasswordInput" />
+      </view>
+      <view class="error-hint" wx:if="{{showError}}">两次密码输入不一致</view>
+    </view>
+    <view class="sheets-footer">
+      <view class="btn-confirm" bindtap="onConfirm">
+        <text>确认开启</text>
+      </view>
+      <view class="btn-cancel" bindtap="onCancel">
+        <text>取消</text>
+      </view>
+    </view>
+  </view>
+</view>

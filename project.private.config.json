@@ -1,12 +1,12 @@
 {
     "libVersion": "3.16.0",
-    "projectname": "lijinbu",
+    "projectname": "lijinbu-mianfei",
     "condition": {
         "miniprogram": {
             "list": [
                 {
-                    "name": "pages/book/overview/index",
-                    "pathName": "pages/banquet/account/create.wxml",
+                    "name": "pages/user/index/index.js",
+                    "pathName": "/pages/book/total/index",
                     "query": "",
                     "scene": null,
                     "launchMode": "default"

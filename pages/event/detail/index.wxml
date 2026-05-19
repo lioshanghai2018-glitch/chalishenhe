@@ -10,6 +10,10 @@
       </view>
     </view>
     <view class="event-info">
+      <view class="info-row" wx:if="{{event.host_name}}">
+        <text class="info-label">主家姓名</text>
+        <text class="info-value">{{event.host_name}}</text>
+      </view>
       <view class="info-row">
         <text class="info-label">时间</text>
         <text class="info-value">{{event.dateDisplay}}</text>
@@ -53,6 +57,48 @@
       <text class="balance-text {{balance >= 0 ? 'positive' : 'negative'}}">
         {{balance >= 0 ? '你收多' : '你随多'}} {{balanceAbs}}
       </text>
+    </view>
+  </view>
+
+  <!-- 底部修改按钮 -->
+  <view class="bottom-action">
+    <view class="btn-primary" bindtap="onEditEvent">修改</view>
+  </view>
+
+  <!-- 修改弹窗 -->
+  <view class="edit-modal-mask {{showEditModal ? 'show' : ''}}" bindtap="closeEditModal">
+    <view class="edit-modal" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">修改宴席</text>
+      </view>
+      <view class="form-item">
+        <text class="form-label">宴席名称</text>
+        <input class="form-input" value="{{editForm.name}}" bindinput="onEditName" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">主家姓名</text>
+        <input class="form-input" value="{{editForm.hostName}}" bindinput="onEditHostName" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">日期</text>
+        <picker class="date-picker" mode="date" bindchange="onEditDateChange">
+          <view class="picker-value">{{editForm.date || '选择日期'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">时间</text>
+        <picker class="time-picker" mode="time" bindchange="onEditTimeChange">
+          <view class="picker-value">{{editForm.time || '选择时间'}}</view>
+        </picker>
+      </view>
+      <view class="form-item">
+        <text class="form-label">地点</text>
+        <input class="form-input" value="{{editForm.location}}" bindinput="onEditLocation" />
+      </view>
+      <view class="modal-actions">
+        <view class="btn-cancel" bindtap="closeEditModal">取消</view>
+        <view class="btn-confirm" bindtap="onSaveEdit">确认</view>
+      </view>
     </view>
   </view>
 </view>

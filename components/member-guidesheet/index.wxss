@@ -1,0 +1,102 @@
+.member-sheet-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.member-sheet {
+  width: 100%;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 48rpx 32rpx 64rpx;
+  box-sizing: border-box;
+}
+
+.sheet-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sheet-icon {
+  width: 80rpx;
+  height: 80rpx;
+  background: #F0F3F5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+}
+
+.icon-lock {
+  width: 40rpx;
+  height: 40rpx;
+  border: 3rpx solid #2C3E50;
+  border-radius: 8rpx;
+  position: relative;
+}
+
+.icon-lock::before {
+  content: '';
+  position: absolute;
+  top: -16rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24rpx;
+  height: 20rpx;
+  border: 3rpx solid #2C3E50;
+  border-radius: 12rpx 12rpx 0 0;
+  background: transparent;
+}
+
+.sheet-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 12rpx;
+  text-align: center;
+}
+
+.sheet-desc {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.sheet-buttons {
+  display: flex;
+  width: 100%;
+  gap: 24rpx;
+}
+
+.btn-cancel,
+.btn-confirm {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.btn-cancel {
+  background: #F0F3F5;
+  color: #666;
+}
+
+.btn-confirm {
+  background: #07C160;
+  color: #fff;
+}

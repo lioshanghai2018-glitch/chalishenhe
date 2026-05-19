@@ -20,26 +20,59 @@
       </view>
     </view>
 
-    <!-- 设置密码（仅开关开启时显示） -->
-    <view class="card" wx:if="{{privacyEnabled && !hasPassword}}">
-      <view class="section-title">设置密码</view>
-      <view class="form-item">
-        <text class="form-label">密码</text>
-        <input class="form-input" type="number" maxlength="6" password placeholder="请输入6位数字密码" value="{{password}}" bindinput="onPasswordInput" />
-      </view>
-      <view class="form-item">
-        <text class="form-label">确认密码</text>
-        <input class="form-input" type="number" maxlength="6" password placeholder="请再次输入密码" value="{{confirmPassword}}" bindinput="onConfirmPasswordInput" />
-      </view>
-      <text class="tip-text">建议设置6位数字密码</text>
-      <view class="save-btn" bindtap="onSavePassword">
-        <text>保存密码</text>
+    <!-- 已启用显示修改密码和密码重置按钮 -->
+    <view class="card" wx:if="{{privacyEnabled && hasPassword}}">
+      <view class="section-title">密码管理</view>
+      <view class="btn-row">
+        <view class="btn-item" bindtap="onShowChangePassword">
+          <text class="btn-text">修改密码</text>
+          <view class="arrow-icon"></view>
+        </view>
+        <view class="btn-divider"></view>
+        <view class="btn-item" bindtap="onResetPassword">
+          <text class="btn-text">密码重置</text>
+          <view class="arrow-icon"></view>
+        </view>
       </view>
     </view>
 
-    <!-- 修改密码（仅已设置密码时显示） -->
-    <view class="card" wx:if="{{hasPassword}}">
-      <view class="section-title">修改密码</view>
+    <!-- 关闭隐私锁 -->
+    <view class="card" wx:if="{{privacyEnabled && hasPassword}}">
+      <view class="section-title">关闭隐私锁</view>
+      <text class="setting-desc">关闭后需输入当前密码确认</text>
+      <view class="save-btn danger" bindtap="onClosePrivacy">
+        <text>关闭隐私锁</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设置密码弹窗 -->
+  <view class="modal-mask {{showSetPasswordModal ? 'show' : ''}}">
+    <view class="modal-content">
+      <text class="modal-title">设置密码</text>
+      <view class="form-item">
+        <text class="form-label">密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请输入6位数字密码" value="{{setPassword}}" bindinput="onSetPasswordInput" />
+      </view>
+      <view class="form-item">
+        <text class="form-label">确认密码</text>
+        <input class="form-input" type="number" maxlength="6" password placeholder="请再次输入密码" value="{{setConfirmPassword}}" bindinput="onSetConfirmPasswordInput" />
+      </view>
+      <view class="modal-actions">
+        <view class="btn-cancel" bindtap="closeSetPasswordModal">
+          <text>取消</text>
+        </view>
+        <view class="btn-confirm" bindtap="onConfirmSetPassword">
+          <text>确认</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 修改密码弹窗 -->
+  <view class="modal-mask {{showChangePasswordModal ? 'show' : ''}}">
+    <view class="modal-content">
+      <text class="modal-title">修改密码</text>
       <view class="form-item">
         <text class="form-label">当前密码</text>
         <input class="form-input" type="number" maxlength="6" password placeholder="请输入当前密码" value="{{currentPassword}}" bindinput="onCurrentPasswordInput" />
@@ -52,17 +85,13 @@
         <text class="form-label">确认新密码</text>
         <input class="form-input" type="number" maxlength="6" password placeholder="请再次输入新密码" value="{{confirmNewPassword}}" bindinput="onConfirmNewPasswordInput" />
       </view>
-      <view class="save-btn" bindtap="onChangePassword">
-        <text>确认修改</text>
-      </view>
-    </view>
-
-    <!-- 关闭隐私锁（仅已设置密码时显示） -->
-    <view class="card" wx:if="{{hasPassword}}">
-      <view class="section-title">关闭隐私锁</view>
-      <text class="setting-desc">关闭后需输入当前密码确认</text>
-      <view class="save-btn danger" bindtap="onClosePrivacy">
-        <text>关闭隐私锁</text>
+      <view class="modal-actions">
+        <view class="btn-cancel" bindtap="closeChangePasswordModal">
+          <text>取消</text>
+        </view>
+        <view class="btn-confirm" bindtap="onConfirmChangePassword">
+          <text>确认</text>
+        </view>
       </view>
     </view>
   </view>
